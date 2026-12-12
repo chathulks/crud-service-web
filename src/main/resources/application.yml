@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/cs_db
+    username: root
+    password: sadeeshaN12073@#
+  jpa:
+    hibernate:
+      ddl-auto: update
