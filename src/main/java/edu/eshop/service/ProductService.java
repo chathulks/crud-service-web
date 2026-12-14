@@ -8,5 +8,5 @@ public interface ProductService {
     boolean newProduct(Product product);
     List<Product> allProduct(String name, String brand, String color);
     boolean deleteProduct(Integer id);
-    boolean updateProduct(Integer id);
+    boolean updateProduct(Product product);
 }

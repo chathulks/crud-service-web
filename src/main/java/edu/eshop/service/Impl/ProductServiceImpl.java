@@ -34,7 +34,7 @@ public class ProductServiceImpl implements ProductService {
             productEntityList = productRepository.findByBrand(brand);
         } else if (brand != null && name != null) {
             productEntityList = productRepository.findByBrandAndName(brand, name);
-        } else if (color != null || name != null) {
+        } else if (color != null || brand != null) {
             productEntityList = productRepository.findByColorOrBrand(color, brand);
         } else {
             productEntityList = productRepository.findAll();
@@ -51,11 +51,13 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public boolean deleteProduct(Integer id) {
-        return false;
+        productRepository.deleteById(id);
+        return true;
     }
 
     @Override
-    public boolean updateProduct(Integer id) {
-        return false;
+    public boolean updateProduct(Product product) {
+        productRepository.save(modelMapper.map(product,ProductEntity.class));
+        return true;
     }
 }

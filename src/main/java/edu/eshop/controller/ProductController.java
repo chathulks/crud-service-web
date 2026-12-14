@@ -32,9 +32,9 @@ public class ProductController {
         return productService.deleteProduct(id);
     }
 
-    @PatchMapping("/update-by-id/{id}")
-    public boolean updateProduct(@RequestBody Integer id){
-        return productService.updateProduct(id);
+    @PatchMapping("/update")
+    public boolean updateProduct(@RequestBody Product product){
+        return productService.updateProduct(product);
     }
 
 }
