@@ -23,5 +23,5 @@ public class ProductEntity {
     private String brand;
     private String color;
     private Double price;
-    private String condition;
+    private String pCondition;
 }
